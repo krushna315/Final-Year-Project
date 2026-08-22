@@ -1,4 +1,5 @@
 import os
+import tempfile
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
 from launch.actions import IncludeLaunchDescription, DeclareLaunchArgument
@@ -8,10 +9,23 @@ from launch_ros.actions import Node
 def generate_launch_description():
     # Package Directory
     pkg_share = get_package_share_directory('agrospot_sim')
-    
-    # Path to world file
-    world_file = os.path.join(pkg_share, 'worlds', 'crop_field.sdf')
-    
+
+    # Path to world file — preprocess to resolve package:// URIs into file:// paths
+    # so gz-sim's SDF parser can locate meshes without a ROS URI resolver plugin.
+    world_file_src = os.path.join(pkg_share, 'worlds', 'crop_field.sdf')
+    with open(world_file_src, 'r') as f:
+        world_sdf = f.read()
+    world_sdf = world_sdf.replace(
+        'package://agrospot_sim/',
+        f'file://{pkg_share}/'
+    )
+    tmp_world = tempfile.NamedTemporaryFile(
+        mode='w', suffix='.sdf', delete=False, prefix='crop_field_resolved_'
+    )
+    tmp_world.write(world_sdf)
+    tmp_world.flush()
+    world_file = tmp_world.name
+
     # Path to URDF file
     urdf_file = os.path.join(pkg_share, 'urdf', 'agrospot.urdf')
     with open(urdf_file, 'r') as infp:
@@ -19,7 +33,7 @@ def generate_launch_description():
 
     # Path to RViz config
     rviz_config = os.path.join(pkg_share, 'config', 'agrospot.rviz')
-    
+
     # Include Gazebo Launch (from ros_gz_sim)
     pkg_ros_gz_sim = get_package_share_directory('ros_gz_sim')
     gazebo = IncludeLaunchDescription(
@@ -46,8 +60,8 @@ def generate_launch_description():
             '-name', 'agrospot',
             '-string', robot_description_content,
             '-x', '0.0',
-            '-y', '0.0',
-            '-z', '0.22'
+            '-y', '-0.30',
+            '-z', '0.0'
         ]
     )
 
@@ -67,15 +81,9 @@ def generate_launch_description():
         ]
     )
 
-    # RViz2 Node
-    rviz = Node(
-        package='rviz2',
-        executable='rviz2',
-        name='rviz2',
-        output='screen',
-        arguments=['-d', rviz_config],
-        parameters=[{'use_sim_time': True}]
-    )
+    # RViz2 Node (disabled: world-building mode — add back to LaunchDescription when needed)
+    # rviz = Node(package='rviz2', executable='rviz2', name='rviz2', output='screen',
+    #             arguments=['-d', rviz_config], parameters=[{'use_sim_time': True}])
 
     # Custom Autonomy & Perception Nodes
     weed_detector = Node(
@@ -85,39 +93,21 @@ def generate_launch_description():
         output='screen',
         parameters=[{'use_sim_time': True}]
     )
-    
-    spray_controller = Node(
-        package='agrospot_sim',
-        executable='spray_controller',
-        name='spray_controller',
-        output='screen',
-        parameters=[{'use_sim_time': True}]
-    )
-    
-    spray_visualizer = Node(
-        package='agrospot_sim',
-        executable='spray_visualizer',
-        name='spray_visualizer',
-        output='screen',
-        parameters=[{'use_sim_time': True}]
-    )
-    
-    row_navigator = Node(
-        package='agrospot_sim',
-        executable='row_navigator',
-        name='row_navigator',
-        output='screen',
-        parameters=[{'use_sim_time': True}]
-    )
+
+    # ── Autonomy nodes (disabled: world-building mode) ──────────────────────
+    # Uncomment the nodes below and add them back to LaunchDescription when
+    # robot behaviour is needed again.
+    #
+    # spray_controller = Node(package='agrospot_sim', executable='spray_controller', ...)
+    # spray_visualizer = Node(package='agrospot_sim', executable='spray_visualizer', ...)
+    # row_navigator    = Node(package='agrospot_sim', executable='row_navigator', ...)
+    # weed_detector    = Node(package='agrospot_sim', executable='weed_detector', ...)
 
     return LaunchDescription([
         gazebo,
         rsp,
         spawn_robot,
         gz_bridge,
-        rviz,
-        weed_detector,
-        spray_controller,
-        spray_visualizer,
-        row_navigator
+        # rviz disabled — world-building mode
+        # autonomy nodes disabled — re-enable when ready
     ])

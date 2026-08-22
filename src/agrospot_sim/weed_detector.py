@@ -108,13 +108,13 @@ class WeedDetector(Node):
         
         # Define ranges for green (crops) and red (weeds)
         # Crops: green
-        lower_green = np.array([35, 40, 40])
+        lower_green = np.array([35, 30, 20])
         upper_green = np.array([85, 255, 255])
         
         # Weeds: red (wraps around Hue 0 and 180)
-        lower_red1 = np.array([0, 200, 50])
-        upper_red1 = np.array([10, 255, 255])
-        lower_red2 = np.array([170, 200, 50])
+        lower_red1 = np.array([0, 50, 30])
+        upper_red1 = np.array([20, 255, 255])
+        lower_red2 = np.array([160, 50, 30])
         upper_red2 = np.array([180, 255, 255])
         
         # Create masks
@@ -132,21 +132,19 @@ class WeedDetector(Node):
         detected_poses.header.stamp = image_time
         detected_poses.header.frame_id = 'odom'
         
-        # 1. Process Crops (Visualize and calculate center lines)
+        # 1. Process Crops (Calculate center lines)
         crop_centers = []
         for c in contours_crop:
             area = cv2.contourArea(c)
-            if area > 120:
+            if area > 40:
                 x, y, w, h = cv2.boundingRect(c)
-                cv2.rectangle(cv_image, (x, y), (x+w, y+h), (0, 255, 0), 2)
-                cv2.putText(cv_image, "Crop", (x, y - 5), cv2.FONT_HERSHEY_SIMPLEX, 0.4, (0, 255, 0), 1)
                 crop_centers.append((x + w/2.0, y + h/2.0))
         
         # 2. Process Weeds
         weed_centers_px = []
         for c in contours_weed:
             area = cv2.contourArea(c)
-            if area > 40:  # 40 px² minimum – large 8cm bud well exceeds this
+            if area > 15:  # 15 px² minimum
                 x, y, w, h = cv2.boundingRect(c)
                 # Compute centroid
                 M = cv2.moments(c)

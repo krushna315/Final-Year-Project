@@ -5,12 +5,16 @@
        AgroSpot – 4-Wheel Differential Drive Agricultural Robot
        Chassis: 0.7 × 0.45 × 0.14 m  |  Ground clearance: 0.12 m
        Wheels: 4 × driven (front-left, front-right, rear-left, rear-right)
-       Camera: forward-facing, tilted 35° down, mounted on front arch
+       Camera: forward-facing, tilted 10° down, mounted on front arch
        Spray boom: rear-mounted, 4 nozzles
        ══════════════════════════════════════════════════════ -->
 
   <!-- ── Materials ──────────────────────────────────────── -->
-  <material name="chassis_green"><color rgba="0.18 0.45 0.12 1.0"/></material>
+  <material name="chassis_green"><color rgba="0.13 0.38 0.09 1.0"/></material>
+  <material name="chassis_yellow"><color rgba="0.95 0.82 0.02 1.0"/></material>
+  <material name="light_green"><color rgba="0.22 0.52 0.15 1.0"/></material>
+  <material name="cream_white"><color rgba="0.92 0.90 0.85 1.0"/></material>
+  <material name="white_mat"><color rgba="0.98 0.98 0.98 1.0"/></material>
   <material name="dark_grey"><color rgba="0.18 0.18 0.18 1.0"/></material>
   <material name="black"><color rgba="0.05 0.05 0.05 1.0"/></material>
   <material name="yellow"><color rgba="0.95 0.80 0.05 1.0"/></material>
@@ -29,46 +33,158 @@
       <origin xyz="0 0 0" rpy="0 0 0"/>
       <inertia ixx="0.30" ixy="0" ixz="0" iyy="0.55" iyz="0" izz="0.65"/>
     </inertial>
-    <!-- Main body -->
+
+    <!-- Main body - John Deere green -->
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0"/>
       <geometry><box size="0.70 0.38 0.14"/></geometry>
       <material name="chassis_green"/>
     </visual>
+    <!-- Yellow accent stripe along chassis top -->
+    <visual>
+      <origin xyz="0.05 0 0.075" rpy="0 0 0"/>
+      <geometry><box size="0.55 0.40 0.010"/></geometry>
+      <material name="chassis_yellow"/>
+    </visual>
+    <!-- Left side panel (lighter green stripe) -->
+    <visual>
+      <origin xyz="0 0.200 0" rpy="0 0 0"/>
+      <geometry><box size="0.60 0.018 0.10"/></geometry>
+      <material name="light_green"/>
+    </visual>
+    <!-- Right side panel -->
+    <visual>
+      <origin xyz="0 -0.200 0" rpy="0 0 0"/>
+      <geometry><box size="0.60 0.018 0.10"/></geometry>
+      <material name="light_green"/>
+    </visual>
+
+    <!-- Herbicide tank (white box on chassis top) -->
+    <visual>
+      <origin xyz="-0.04 0 0.150" rpy="0 0 0"/>
+      <geometry><box size="0.20 0.24 0.16"/></geometry>
+      <material name="cream_white"/>
+    </visual>
+    <!-- Tank band strap -->
+    <visual>
+      <origin xyz="-0.04 0 0.212" rpy="0 0 0"/>
+      <geometry><box size="0.22 0.26 0.016"/></geometry>
+      <material name="dark_grey"/>
+    </visual>
+    <!-- Tank cap / filler -->
+    <visual>
+      <origin xyz="-0.04 0 0.238" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.035" length="0.030"/></geometry>
+      <material name="dark_grey"/>
+    </visual>
+
+    <!-- ROPS - left post -->
+    <visual>
+      <origin xyz="-0.10 0.170 0.195" rpy="0 0 0"/>
+      <geometry><box size="0.035 0.028 0.25"/></geometry>
+      <material name="dark_grey"/>
+    </visual>
+    <!-- ROPS - right post -->
+    <visual>
+      <origin xyz="-0.10 -0.170 0.195" rpy="0 0 0"/>
+      <geometry><box size="0.035 0.028 0.25"/></geometry>
+      <material name="dark_grey"/>
+    </visual>
+    <!-- ROPS - top crossbar -->
+    <visual>
+      <origin xyz="-0.10 0 0.32" rpy="0 0 0"/>
+      <geometry><box size="0.035 0.37 0.035"/></geometry>
+      <material name="dark_grey"/>
+    </visual>
+    <!-- Beacon / antenna on ROPS -->
+    <visual>
+      <origin xyz="-0.10 0 0.360" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.015" length="0.06"/></geometry>
+      <material name="yellow"/>
+    </visual>
+
+    <!-- Front bumper bar -->
+    <visual>
+      <origin xyz="0.36 0 0.02" rpy="0 0 0"/>
+      <geometry><box size="0.04 0.44 0.06"/></geometry>
+      <material name="dark_grey"/>
+    </visual>
+    <!-- Front label plate (JD yellow badge) -->
+    <visual>
+      <origin xyz="0.368 0 0.032" rpy="0 0 0"/>
+      <geometry><box size="0.008 0.12 0.05"/></geometry>
+      <material name="chassis_yellow"/>
+    </visual>
+    <!-- LED work light - left -->
+    <visual>
+      <origin xyz="0.362 0.14 0.055" rpy="0 0 0"/>
+      <geometry><box size="0.022 0.048 0.025"/></geometry>
+      <material name="white_mat"/>
+    </visual>
+    <!-- LED work light - right -->
+    <visual>
+      <origin xyz="0.362 -0.14 0.055" rpy="0 0 0"/>
+      <geometry><box size="0.022 0.048 0.025"/></geometry>
+      <material name="white_mat"/>
+    </visual>
+
+    <!-- Rear bumper bar -->
+    <visual>
+      <origin xyz="-0.36 0 0.02" rpy="0 0 0"/>
+      <geometry><box size="0.04 0.44 0.06"/></geometry>
+      <material name="dark_grey"/>
+    </visual>
+
+    <!-- Mudguard - front left (fixed to chassis, arches over FL wheel) -->
+    <visual>
+      <origin xyz="0.24 0.228 0.004" rpy="0 0 0"/>
+      <geometry><box size="0.24 0.145 0.055"/></geometry>
+      <material name="dark_grey"/>
+    </visual>
+    <!-- Mudguard - front right -->
+    <visual>
+      <origin xyz="0.24 -0.228 0.004" rpy="0 0 0"/>
+      <geometry><box size="0.24 0.145 0.055"/></geometry>
+      <material name="dark_grey"/>
+    </visual>
+    <!-- Mudguard - rear left -->
+    <visual>
+      <origin xyz="-0.24 0.228 0.004" rpy="0 0 0"/>
+      <geometry><box size="0.24 0.145 0.055"/></geometry>
+      <material name="dark_grey"/>
+    </visual>
+    <!-- Mudguard - rear right -->
+    <visual>
+      <origin xyz="-0.24 -0.228 0.004" rpy="0 0 0"/>
+      <geometry><box size="0.24 0.145 0.055"/></geometry>
+      <material name="dark_grey"/>
+    </visual>
+
+    <!-- Camera arch / mast (taller) -->
+    <visual>
+      <origin xyz="0.28 0 0.175" rpy="0 0 0"/>
+      <geometry><box size="0.04 0.06 0.21"/></geometry>
+      <material name="dark_grey"/>
+    </visual>
+    <!-- Camera housing enclosure -->
+    <visual>
+      <origin xyz="0.305 0 0.292" rpy="0 0 0"/>
+      <geometry><box size="0.065 0.090 0.052"/></geometry>
+      <material name="dark_grey"/>
+    </visual>
+
+    <!-- GNSS dome -->
+    <visual>
+      <origin xyz="0.12 0 0.085" rpy="0 0 0"/>
+      <geometry><sphere radius="0.040"/></geometry>
+      <material name="silver"/>
+    </visual>
+
+    <!-- Chassis collision -->
     <collision>
       <origin xyz="0 0 0" rpy="0 0 0"/>
       <geometry><box size="0.70 0.38 0.14"/></geometry>
     </collision>
-    <!-- Front bumper bar -->
-    <visual>
-      <origin xyz="0.36 0 0.02" rpy="0 0 0"/>
-      <geometry><box size="0.04 0.42 0.06"/></geometry>
-      <material name="dark_grey"/>
-    </visual>
-    <!-- Rear bumper bar -->
-    <visual>
-      <origin xyz="-0.36 0 0.02" rpy="0 0 0"/>
-      <geometry><box size="0.04 0.42 0.06"/></geometry>
-      <material name="dark_grey"/>
-    </visual>
-    <!-- Camera arch / mast -->
-    <visual>
-      <origin xyz="0.28 0 0.13" rpy="0 0 0"/>
-      <geometry><box size="0.04 0.06 0.12"/></geometry>
-      <material name="dark_grey"/>
-    </visual>
-    <!-- GNSS dome -->
-    <visual>
-      <origin xyz="0.0 0 0.09" rpy="0 0 0"/>
-      <geometry><sphere radius="0.04"/></geometry>
-      <material name="silver"/>
-    </visual>
-    <!-- Warning beacon -->
-    <visual>
-      <origin xyz="0.0 0 0.14" rpy="0 0 0"/>
-      <geometry><cylinder radius="0.018" length="0.05"/></geometry>
-      <material name="yellow"/>
-    </visual>
   </link>
 
   <joint name="base_footprint_joint" type="fixed">
@@ -78,7 +194,7 @@
     <origin xyz="0 0 0.22" rpy="0 0 0"/>
   </joint>
 
-  <!-- ── Wheel Macro (reused 4×) ───────────────────────── -->
+  <!-- ── Wheels (wider ag tyres) ──────────────────────────── -->
   <!-- FRONT-LEFT -->
   <link name="front_left_wheel">
     <inertial>
@@ -88,24 +204,22 @@
     </inertial>
     <visual>
       <origin xyz="0 0 0" rpy="1.5708 0 0"/>
-      <geometry><cylinder radius="0.10" length="0.06"/></geometry>
+      <geometry><cylinder radius="0.10" length="0.09"/></geometry>
       <material name="black"/>
     </visual>
-    <!-- Tyre tread ring -->
     <visual>
       <origin xyz="0 0 0" rpy="1.5708 0 0"/>
-      <geometry><cylinder radius="0.102" length="0.05"/></geometry>
+      <geometry><cylinder radius="0.103" length="0.07"/></geometry>
       <material name="dark_grey"/>
     </visual>
-    <!-- Hub cap -->
     <visual>
-      <origin xyz="0 0.035 0" rpy="0 0 0"/>
-      <geometry><cylinder radius="0.038" length="0.010"/></geometry>
-      <material name="silver"/>
+      <origin xyz="0 0.048 0" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.040" length="0.012"/></geometry>
+      <material name="chassis_yellow"/>
     </visual>
     <collision>
       <origin xyz="0 0 0" rpy="1.5708 0 0"/>
-      <geometry><cylinder radius="0.10" length="0.06"/></geometry>
+      <geometry><cylinder radius="0.10" length="0.09"/></geometry>
     </collision>
   </link>
   <joint name="front_left_wheel_joint" type="continuous">
@@ -124,22 +238,22 @@
     </inertial>
     <visual>
       <origin xyz="0 0 0" rpy="1.5708 0 0"/>
-      <geometry><cylinder radius="0.10" length="0.06"/></geometry>
+      <geometry><cylinder radius="0.10" length="0.09"/></geometry>
       <material name="black"/>
     </visual>
     <visual>
       <origin xyz="0 0 0" rpy="1.5708 0 0"/>
-      <geometry><cylinder radius="0.102" length="0.05"/></geometry>
+      <geometry><cylinder radius="0.103" length="0.07"/></geometry>
       <material name="dark_grey"/>
     </visual>
     <visual>
-      <origin xyz="0 -0.035 0" rpy="0 0 0"/>
-      <geometry><cylinder radius="0.038" length="0.010"/></geometry>
-      <material name="silver"/>
+      <origin xyz="0 -0.048 0" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.040" length="0.012"/></geometry>
+      <material name="chassis_yellow"/>
     </visual>
     <collision>
       <origin xyz="0 0 0" rpy="1.5708 0 0"/>
-      <geometry><cylinder radius="0.10" length="0.06"/></geometry>
+      <geometry><cylinder radius="0.10" length="0.09"/></geometry>
     </collision>
   </link>
   <joint name="front_right_wheel_joint" type="continuous">
@@ -158,22 +272,22 @@
     </inertial>
     <visual>
       <origin xyz="0 0 0" rpy="1.5708 0 0"/>
-      <geometry><cylinder radius="0.10" length="0.06"/></geometry>
+      <geometry><cylinder radius="0.10" length="0.09"/></geometry>
       <material name="black"/>
     </visual>
     <visual>
       <origin xyz="0 0 0" rpy="1.5708 0 0"/>
-      <geometry><cylinder radius="0.102" length="0.05"/></geometry>
+      <geometry><cylinder radius="0.103" length="0.07"/></geometry>
       <material name="dark_grey"/>
     </visual>
     <visual>
-      <origin xyz="0 0.035 0" rpy="0 0 0"/>
-      <geometry><cylinder radius="0.038" length="0.010"/></geometry>
-      <material name="silver"/>
+      <origin xyz="0 0.048 0" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.040" length="0.012"/></geometry>
+      <material name="chassis_yellow"/>
     </visual>
     <collision>
       <origin xyz="0 0 0" rpy="1.5708 0 0"/>
-      <geometry><cylinder radius="0.10" length="0.06"/></geometry>
+      <geometry><cylinder radius="0.10" length="0.09"/></geometry>
     </collision>
   </link>
   <joint name="rear_left_wheel_joint" type="continuous">
@@ -192,22 +306,22 @@
     </inertial>
     <visual>
       <origin xyz="0 0 0" rpy="1.5708 0 0"/>
-      <geometry><cylinder radius="0.10" length="0.06"/></geometry>
+      <geometry><cylinder radius="0.10" length="0.09"/></geometry>
       <material name="black"/>
     </visual>
     <visual>
       <origin xyz="0 0 0" rpy="1.5708 0 0"/>
-      <geometry><cylinder radius="0.102" length="0.05"/></geometry>
+      <geometry><cylinder radius="0.103" length="0.07"/></geometry>
       <material name="dark_grey"/>
     </visual>
     <visual>
-      <origin xyz="0 -0.035 0" rpy="0 0 0"/>
-      <geometry><cylinder radius="0.038" length="0.010"/></geometry>
-      <material name="silver"/>
+      <origin xyz="0 -0.048 0" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.040" length="0.012"/></geometry>
+      <material name="chassis_yellow"/>
     </visual>
     <collision>
       <origin xyz="0 0 0" rpy="1.5708 0 0"/>
-      <geometry><cylinder radius="0.10" length="0.06"/></geometry>
+      <geometry><cylinder radius="0.10" length="0.09"/></geometry>
     </collision>
   </link>
   <joint name="rear_right_wheel_joint" type="continuous">
@@ -218,7 +332,7 @@
   </joint>
 
   <!-- ── Camera ─────────────────────────────────────────── -->
-    <!-- camera_link: mounted on front mast, pitched 10° downward to see rows ahead -->
+  <!-- camera_link: mounted on front mast, pitched 10° downward to see rows ahead -->
   <link name="camera_link">
     <inertial>
       <mass value="0.3"/>
@@ -250,17 +364,36 @@
     <origin xyz="0 0 0" rpy="-1.5708 0 -1.5708"/>
   </joint>
 
-  <!-- ── Spray Boom ─────────────────────────────────────── -->
+  <!-- ── Spray Boom (realistic dark grey) ─────────────── -->
   <link name="spray_boom">
     <inertial>
       <mass value="1.2"/>
       <origin xyz="0 0 0" rpy="0 0 0"/>
       <inertia ixx="0.06" ixy="0" ixz="0" iyy="0.002" iyz="0" izz="0.06"/>
     </inertial>
+    <!-- Boom bar -->
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0"/>
       <geometry><box size="0.05 0.62 0.04"/></geometry>
-      <material name="orange"/>
+      <material name="dark_grey"/>
+    </visual>
+    <!-- Boom centre pump/motor housing -->
+    <visual>
+      <origin xyz="0 0 0.045" rpy="0 0 0"/>
+      <geometry><box size="0.07 0.09 0.06"/></geometry>
+      <material name="dark_grey"/>
+    </visual>
+    <!-- Left boom brace arm -->
+    <visual>
+      <origin xyz="0 0.18 0.025" rpy="0 0 0"/>
+      <geometry><box size="0.025 0.28 0.020"/></geometry>
+      <material name="silver"/>
+    </visual>
+    <!-- Right boom brace arm -->
+    <visual>
+      <origin xyz="0 -0.18 0.025" rpy="0 0 0"/>
+      <geometry><box size="0.025 0.28 0.020"/></geometry>
+      <material name="silver"/>
     </visual>
     <collision>
       <origin xyz="0 0 0" rpy="0 0 0"/>
@@ -273,31 +406,31 @@
     <origin xyz="-0.30 0 -0.04" rpy="0 0 0"/>
   </joint>
 
-  <!-- Nozzle 0 … 3 -->
+  <!-- Nozzles 0-3 (silver) -->
   <link name="nozzle_0"><visual><origin xyz="0 0 0" rpy="0 0 0"/>
     <geometry><cylinder radius="0.015" length="0.04"/></geometry>
-    <material name="red"/></visual></link>
+    <material name="silver"/></visual></link>
   <joint name="nozzle_0_joint" type="fixed">
     <parent link="spray_boom"/><child link="nozzle_0"/>
     <origin xyz="0 0.225 -0.04" rpy="0 0 0"/></joint>
 
   <link name="nozzle_1"><visual><origin xyz="0 0 0" rpy="0 0 0"/>
     <geometry><cylinder radius="0.015" length="0.04"/></geometry>
-    <material name="red"/></visual></link>
+    <material name="silver"/></visual></link>
   <joint name="nozzle_1_joint" type="fixed">
     <parent link="spray_boom"/><child link="nozzle_1"/>
     <origin xyz="0 0.075 -0.04" rpy="0 0 0"/></joint>
 
   <link name="nozzle_2"><visual><origin xyz="0 0 0" rpy="0 0 0"/>
     <geometry><cylinder radius="0.015" length="0.04"/></geometry>
-    <material name="red"/></visual></link>
+    <material name="silver"/></visual></link>
   <joint name="nozzle_2_joint" type="fixed">
     <parent link="spray_boom"/><child link="nozzle_2"/>
     <origin xyz="0 -0.075 -0.04" rpy="0 0 0"/></joint>
 
   <link name="nozzle_3"><visual><origin xyz="0 0 0" rpy="0 0 0"/>
     <geometry><cylinder radius="0.015" length="0.04"/></geometry>
-    <material name="red"/></visual></link>
+    <material name="silver"/></visual></link>
   <joint name="nozzle_3_joint" type="fixed">
     <parent link="spray_boom"/><child link="nozzle_3"/>
     <origin xyz="0 -0.225 -0.04" rpy="0 0 0"/></joint>
@@ -306,7 +439,7 @@
        GAZEBO PLUGINS
        ══════════════════════════════════════════════════════ -->
 
-  <!-- Camera sensor – simple format confirmed working with Harmonic URDF bridge -->
+  <!-- Camera sensor -->
   <gazebo reference="camera_link">
     <sensor name="camera" type="camera">
       <camera>
@@ -327,9 +460,7 @@
     </sensor>
   </gazebo>
 
-  <!-- 4-Wheel Differential Drive
-       left_joints  = front-left  + rear-left
-       right_joints = front-right + rear-right -->
+  <!-- 4-Wheel Differential Drive -->
   <gazebo>
     <plugin filename="gz-sim-diff-drive-system"
             name="gz::sim::systems::DiffDrive">
