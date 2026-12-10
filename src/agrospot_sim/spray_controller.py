@@ -55,7 +55,7 @@ class SprayController(Node):
         # We assume:
         # - Valve physical opening delay = 80 ms
         self.valve_delay = 0.080 # seconds
-        self.boom_x_offset = -0.25 # meters from base_link origin (Rear spray boom)
+        self.boom_x_offset = -0.64 # meters from base_link origin (Rear spray boom)
         
         # Nozzle configuration
         # Spaced along the Y-axis at pitch = 150mm
@@ -77,11 +77,11 @@ class SprayController(Node):
             wx = pose.position.x
             wy = pose.position.y
             
-            # Check if this weed is already in our database (60cm distance matching)
+            # Check if this weed is already in our database (45cm distance matching)
             is_duplicate = False
             for w in self.weeds:
                 dist = np.hypot(wx - w['x'], wy - w['y'])
-                if dist < 0.60:
+                if dist < 0.45:
                     is_duplicate = True
                     break
                     

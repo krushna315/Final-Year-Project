@@ -81,33 +81,20 @@ def generate_launch_description():
         ]
     )
 
-    # RViz2 Node (disabled: world-building mode — add back to LaunchDescription when needed)
-    # rviz = Node(package='rviz2', executable='rviz2', name='rviz2', output='screen',
-    #             arguments=['-d', rviz_config], parameters=[{'use_sim_time': True}])
-
-    # Custom Autonomy & Perception Nodes
-    weed_detector = Node(
-        package='agrospot_sim',
-        executable='weed_detector',
-        name='weed_detector',
+    # RViz2 Node
+    rviz = Node(
+        package='rviz2',
+        executable='rviz2',
+        name='rviz2',
         output='screen',
+        arguments=['-d', rviz_config],
         parameters=[{'use_sim_time': True}]
     )
-
-    # ── Autonomy nodes (disabled: world-building mode) ──────────────────────
-    # Uncomment the nodes below and add them back to LaunchDescription when
-    # robot behaviour is needed again.
-    #
-    # spray_controller = Node(package='agrospot_sim', executable='spray_controller', ...)
-    # spray_visualizer = Node(package='agrospot_sim', executable='spray_visualizer', ...)
-    # row_navigator    = Node(package='agrospot_sim', executable='row_navigator', ...)
-    # weed_detector    = Node(package='agrospot_sim', executable='weed_detector', ...)
 
     return LaunchDescription([
         gazebo,
         rsp,
         spawn_robot,
         gz_bridge,
-        # rviz disabled — world-building mode
-        # autonomy nodes disabled — re-enable when ready
+        rviz,
     ])
